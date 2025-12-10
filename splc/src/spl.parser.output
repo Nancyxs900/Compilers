@@ -1,0 +1,3323 @@
+State 64 conflicts: 1 shift/reduce
+State 79 conflicts: 1 shift/reduce
+State 171 conflicts: 1 shift/reduce
+
+
+Grammar
+
+    0 $accept: program $end
+
+    1 program: stmts
+
+    2 stmt: lvalue EQUAL expr SEMI
+    3     | ID LP RP SEMI
+    4     | ID LP expr_list RP SEMI
+    5     | block SEMI
+    6     | READ LP lvalue_list RP SEMI
+    7     | PRINT LP expr_list_opt RP SEMI
+    8     | IF LP expr RP stmt
+    9     | IF LP expr RP stmt ELSE stmt
+   10     | FOR LP ID EQUAL expr TO expr RP stmt
+   11     | FOR LP ID EQUAL expr TO expr BY expr RP stmt
+   12     | WHILE LP expr RP stmt
+   13     | LOOP stmt
+   14     | EXIT SEMI
+   15     | RETURN SEMI
+   16     | RETURN expr SEMI
+
+   17 lvalue_list: lvalue
+   18            | lvalue_list COMMA lvalue
+
+   19 expr_list_opt: ε
+   20              | expr_list
+
+   21 stmts: stmts stmt_or_def
+   22      | stmt_or_def
+
+   23 stmts_opt: ε
+   24          | stmts
+
+   25 stmt_or_def: stmt
+   26            | def
+
+   27 block: LB stmts_opt RB
+
+   28 optional_semi: ε
+   29              | SEMI
+
+   30 def: VAR ID COLON type EQUAL expr SEMI
+   31    | VAR ID COLON type SEMI
+   32    | VAR ID EQUAL expr SEMI
+   33    | TYPE ID EQUAL type SEMI
+   34    | DEF ID LP RP block optional_semi
+   35    | DEF ID LP param_list_opt RP block optional_semi
+   36    | DEF ID LP param_list_opt RP COLON type block optional_semi
+   37    | DEF ID LP param_list_opt RP ARROW type block optional_semi
+
+   38 lvalue: ID
+   39       | lvalue LSB expr RSB
+   40       | lvalue DOT ID
+   41       | lvalue SHARP INTEGER_LITERAL
+
+   42 expr_list: expr
+   43          | expr_list COMMA expr
+
+   44 param_list_opt: ε
+   45               | param_list
+
+   46 param_list: non_empty_param_list
+
+   47 non_empty_param_list: ID COLON type
+   48                     | non_empty_param_list COMMA ID COLON type
+
+   49 record_list: ID EQUAL expr
+   50            | record_list COMMA ID EQUAL expr
+
+   51 type: INT
+   52     | FLOAT
+   53     | STRING
+   54     | BOOLEAN
+   55     | TYPE
+   56     | ID
+   57     | ARRAY LSB type RSB
+   58     | LB field_list RB
+   59     | LP type_list RP
+   60     | LP type_list RP ARROW type
+
+   61 field_list: ε
+   62           | non_empty_field_list
+
+   63 non_empty_field_list: ID COLON type
+   64                     | non_empty_field_list COMMA ID COLON type
+
+   65 type_list: ε
+   66          | non_empty_type_list
+
+   67 non_empty_type_list: type
+   68                    | non_empty_type_list COMMA type
+
+   69 expr: expr_or
+
+   70 expr_or: expr_or OR expr_and
+   71        | expr_and
+
+   72 expr_and: expr_and AND expr_cmp
+   73         | expr_cmp
+
+   74 expr_cmp: expr_add LT expr_add
+   75         | expr_add LEQ expr_add
+   76         | expr_add GT expr_add
+   77         | expr_add GEQ expr_add
+   78         | expr_add EQ expr_add
+   79         | expr_add NEQ expr_add
+   80         | expr_add
+
+   81 expr_add: expr_add PLUS expr_mul
+   82         | expr_add MINUS expr_mul
+   83         | expr_mul
+
+   84 expr_mul: expr_mul TIMES expr_un
+   85         | expr_mul DIV expr_un
+   86         | expr_mul MOD expr_un
+   87         | expr_un
+
+   88 expr_un: NOT expr_un
+   89        | MINUS expr_un
+   90        | expr_postfix
+
+   91 expr_postfix: primary
+   92             | expr_postfix DOT ID
+   93             | expr_postfix SHARP INTEGER_LITERAL
+   94             | expr_postfix LSB expr RSB
+
+   95 primary: ID
+   96        | INTEGER_LITERAL
+   97        | FLOAT_LITERAL
+   98        | STRING_LITERAL
+   99        | TRUE
+  100        | FALSE
+  101        | LP RP
+  102        | LP expr RP
+  103        | LP expr_list RP
+  104        | ID LP RP
+  105        | ID LP expr_list RP
+  106        | ARRAY LP expr COMMA expr RP
+  107        | LB record_list RB
+  108        | LSB expr_list RSB
+  109        | FUNCTION LP param_list_opt RP COLON type block
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    AND (258) 72
+    ARRAY (259) 57 106
+    BOOLEAN (260) 54
+    BY (261) 11
+    DEF (262) 34 35 36 37
+    DIV (263) 85
+    ELSE (264) 9
+    EQUAL (265) 2 10 11 30 32 33 49 50
+    EXIT (266) 14
+    FALSE (267) 100
+    FLOAT (268) 52
+    FOR (269) 10 11
+    FUNCTION (270) 109
+    IF (271) 8 9
+    INT (272) 51
+    LOOP (273) 13
+    MOD (274) 86
+    NOT (275) 88
+    OR (276) 70
+    PRINT (277) 7
+    READ (278) 6
+    RETURN (279) 15 16
+    STRING (280) 53
+    TO (281) 10 11
+    TRUE (282) 99
+    TYPE (283) 33 55
+    VAR (284) 30 31 32
+    WHILE (285) 12
+    PLUS (286) 81
+    MINUS (287) 82 89
+    TIMES (288) 84
+    LT (289) 74
+    LEQ (290) 75
+    GT (291) 76
+    GEQ (292) 77
+    EQ (293) 78
+    NEQ (294) 79
+    COLON (295) 30 31 36 47 48 63 64 109
+    SEMI (296) 2 3 4 5 6 7 14 15 16 29 30 31 32 33
+    ARROW (297) 37 60
+    COMMA (298) 18 43 48 50 64 68 106
+    SHARP (299) 41 93
+    DOT (300) 40 92
+    LP (301) 3 4 6 7 8 9 10 11 12 34 35 36 37 59 60 101 102 103 104 105 106 109
+    RP (302) 3 4 6 7 8 9 10 11 12 34 35 36 37 59 60 101 102 103 104 105 106 109
+    LB (303) 27 58 107
+    RB (304) 27 58 107
+    LSB (305) 39 57 94 108
+    RSB (306) 39 57 94 108
+    UMINUS (307)
+    ID <string> (308) 3 4 10 11 30 31 32 33 34 35 36 37 38 40 47 48 49 50 56 63 64 92 95 104 105
+    STRING_LITERAL <string> (309) 98
+    INTEGER_LITERAL <int> (310) 41 93 96
+    FLOAT_LITERAL <float> (311) 97
+
+
+Nonterminals, with rules where they appear
+
+    $accept (57)
+        on left: 0
+    program <Program> (58)
+        on left: 1
+        on right: 0
+    stmt <Stmt> (59)
+        on left: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+        on right: 8 9 10 11 12 13 25
+    lvalue_list <vector<Expr>> (60)
+        on left: 17 18
+        on right: 6 18
+    expr_list_opt <vector<Expr>> (61)
+        on left: 19 20
+        on right: 7
+    stmts <vector<Stmt>> (62)
+        on left: 21 22
+        on right: 1 21 24
+    stmts_opt <vector<Stmt>> (63)
+        on left: 23 24
+        on right: 27
+    stmt_or_def <Stmt> (64)
+        on left: 25 26
+        on right: 21 22
+    block <BlockSt> (65)
+        on left: 27
+        on right: 5 34 35 36 37 109
+    optional_semi (66)
+        on left: 28 29
+        on right: 34 35 36 37
+    def <Stmt> (67)
+        on left: 30 31 32 33 34 35 36 37
+        on right: 26
+    lvalue <Expr> (68)
+        on left: 38 39 40 41
+        on right: 2 17 18 39 40 41
+    expr_list <vector<Expr>> (69)
+        on left: 42 43
+        on right: 4 20 43 103 105 108
+    param_list_opt <vector<tuple<string,Type>>> (70)
+        on left: 44 45
+        on right: 35 36 37 109
+    param_list <vector<tuple<string,Type>>> (71)
+        on left: 46
+        on right: 45
+    non_empty_param_list <vector<tuple<string,Type>>> (72)
+        on left: 47 48
+        on right: 46 48
+    record_list <vector<tuple<string,Expr>>> (73)
+        on left: 49 50
+        on right: 50 107
+    type <Type> (74)
+        on left: 51 52 53 54 55 56 57 58 59 60
+        on right: 30 31 33 36 37 47 48 57 60 63 64 67 68 109
+    field_list <vector<tuple<string,Type>>> (75)
+        on left: 61 62
+        on right: 58
+    non_empty_field_list <vector<tuple<string,Type>>> (76)
+        on left: 63 64
+        on right: 62 64
+    type_list <vector<Type>> (77)
+        on left: 65 66
+        on right: 59 60
+    non_empty_type_list <vector<Type>> (78)
+        on left: 67 68
+        on right: 66 68
+    expr <Expr> (79)
+        on left: 69
+        on right: 2 8 9 10 11 12 16 30 32 39 42 43 49 50 94 102 106
+    expr_or <Expr> (80)
+        on left: 70 71
+        on right: 69 70
+    expr_and <Expr> (81)
+        on left: 72 73
+        on right: 70 71 72
+    expr_cmp <Expr> (82)
+        on left: 74 75 76 77 78 79 80
+        on right: 72 73
+    expr_add <Expr> (83)
+        on left: 81 82 83
+        on right: 74 75 76 77 78 79 80 81 82
+    expr_mul <Expr> (84)
+        on left: 84 85 86 87
+        on right: 81 82 83 84 85 86
+    expr_un <Expr> (85)
+        on left: 88 89 90
+        on right: 84 85 86 87 88 89
+    expr_postfix <Expr> (86)
+        on left: 91 92 93 94
+        on right: 90 92 93 94
+    primary <Expr> (87)
+        on left: 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109
+        on right: 91
+
+
+State 0
+
+    0 $accept: • program $end
+
+    DEF     shift, and go to state 1
+    EXIT    shift, and go to state 2
+    FOR     shift, and go to state 3
+    IF      shift, and go to state 4
+    LOOP    shift, and go to state 5
+    PRINT   shift, and go to state 6
+    READ    shift, and go to state 7
+    RETURN  shift, and go to state 8
+    TYPE    shift, and go to state 9
+    VAR     shift, and go to state 10
+    WHILE   shift, and go to state 11
+    LB      shift, and go to state 12
+    ID      shift, and go to state 13
+
+    program      go to state 14
+    stmt         go to state 15
+    stmts        go to state 16
+    stmt_or_def  go to state 17
+    block        go to state 18
+    def          go to state 19
+    lvalue       go to state 20
+
+
+State 1
+
+   34 def: DEF • ID LP RP block optional_semi
+   35    | DEF • ID LP param_list_opt RP block optional_semi
+   36    | DEF • ID LP param_list_opt RP COLON type block optional_semi
+   37    | DEF • ID LP param_list_opt RP ARROW type block optional_semi
+
+    ID  shift, and go to state 21
+
+
+State 2
+
+   14 stmt: EXIT • SEMI
+
+    SEMI  shift, and go to state 22
+
+
+State 3
+
+   10 stmt: FOR • LP ID EQUAL expr TO expr RP stmt
+   11     | FOR • LP ID EQUAL expr TO expr BY expr RP stmt
+
+    LP  shift, and go to state 23
+
+
+State 4
+
+    8 stmt: IF • LP expr RP stmt
+    9     | IF • LP expr RP stmt ELSE stmt
+
+    LP  shift, and go to state 24
+
+
+State 5
+
+   13 stmt: LOOP • stmt
+
+    EXIT    shift, and go to state 2
+    FOR     shift, and go to state 3
+    IF      shift, and go to state 4
+    LOOP    shift, and go to state 5
+    PRINT   shift, and go to state 6
+    READ    shift, and go to state 7
+    RETURN  shift, and go to state 8
+    WHILE   shift, and go to state 11
+    LB      shift, and go to state 12
+    ID      shift, and go to state 13
+
+    stmt    go to state 25
+    block   go to state 18
+    lvalue  go to state 20
+
+
+State 6
+
+    7 stmt: PRINT • LP expr_list_opt RP SEMI
+
+    LP  shift, and go to state 26
+
+
+State 7
+
+    6 stmt: READ • LP lvalue_list RP SEMI
+
+    LP  shift, and go to state 27
+
+
+State 8
+
+   15 stmt: RETURN • SEMI
+   16     | RETURN • expr SEMI
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    SEMI             shift, and go to state 34
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 42
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 9
+
+   33 def: TYPE • ID EQUAL type SEMI
+
+    ID  shift, and go to state 51
+
+
+State 10
+
+   30 def: VAR • ID COLON type EQUAL expr SEMI
+   31    | VAR • ID COLON type SEMI
+   32    | VAR • ID EQUAL expr SEMI
+
+    ID  shift, and go to state 52
+
+
+State 11
+
+   12 stmt: WHILE • LP expr RP stmt
+
+    LP  shift, and go to state 53
+
+
+State 12
+
+   27 block: LB • stmts_opt RB
+
+    DEF     shift, and go to state 1
+    EXIT    shift, and go to state 2
+    FOR     shift, and go to state 3
+    IF      shift, and go to state 4
+    LOOP    shift, and go to state 5
+    PRINT   shift, and go to state 6
+    READ    shift, and go to state 7
+    RETURN  shift, and go to state 8
+    TYPE    shift, and go to state 9
+    VAR     shift, and go to state 10
+    WHILE   shift, and go to state 11
+    LB      shift, and go to state 12
+    ID      shift, and go to state 13
+
+    $default  reduce using rule 23 (stmts_opt)
+
+    stmt         go to state 15
+    stmts        go to state 54
+    stmts_opt    go to state 55
+    stmt_or_def  go to state 17
+    block        go to state 18
+    def          go to state 19
+    lvalue       go to state 20
+
+
+State 13
+
+    3 stmt: ID • LP RP SEMI
+    4     | ID • LP expr_list RP SEMI
+   38 lvalue: ID •
+
+    LP  shift, and go to state 56
+
+    $default  reduce using rule 38 (lvalue)
+
+
+State 14
+
+    0 $accept: program • $end
+
+    $end  shift, and go to state 57
+
+
+State 15
+
+   25 stmt_or_def: stmt •
+
+    $default  reduce using rule 25 (stmt_or_def)
+
+
+State 16
+
+    1 program: stmts •
+   21 stmts: stmts • stmt_or_def
+
+    DEF     shift, and go to state 1
+    EXIT    shift, and go to state 2
+    FOR     shift, and go to state 3
+    IF      shift, and go to state 4
+    LOOP    shift, and go to state 5
+    PRINT   shift, and go to state 6
+    READ    shift, and go to state 7
+    RETURN  shift, and go to state 8
+    TYPE    shift, and go to state 9
+    VAR     shift, and go to state 10
+    WHILE   shift, and go to state 11
+    LB      shift, and go to state 12
+    ID      shift, and go to state 13
+
+    $default  reduce using rule 1 (program)
+
+    stmt         go to state 15
+    stmt_or_def  go to state 58
+    block        go to state 18
+    def          go to state 19
+    lvalue       go to state 20
+
+
+State 17
+
+   22 stmts: stmt_or_def •
+
+    $default  reduce using rule 22 (stmts)
+
+
+State 18
+
+    5 stmt: block • SEMI
+
+    SEMI  shift, and go to state 59
+
+
+State 19
+
+   26 stmt_or_def: def •
+
+    $default  reduce using rule 26 (stmt_or_def)
+
+
+State 20
+
+    2 stmt: lvalue • EQUAL expr SEMI
+   39 lvalue: lvalue • LSB expr RSB
+   40       | lvalue • DOT ID
+   41       | lvalue • SHARP INTEGER_LITERAL
+
+    EQUAL  shift, and go to state 60
+    SHARP  shift, and go to state 61
+    DOT    shift, and go to state 62
+    LSB    shift, and go to state 63
+
+
+State 21
+
+   34 def: DEF ID • LP RP block optional_semi
+   35    | DEF ID • LP param_list_opt RP block optional_semi
+   36    | DEF ID • LP param_list_opt RP COLON type block optional_semi
+   37    | DEF ID • LP param_list_opt RP ARROW type block optional_semi
+
+    LP  shift, and go to state 64
+
+
+State 22
+
+   14 stmt: EXIT SEMI •
+
+    $default  reduce using rule 14 (stmt)
+
+
+State 23
+
+   10 stmt: FOR LP • ID EQUAL expr TO expr RP stmt
+   11     | FOR LP • ID EQUAL expr TO expr BY expr RP stmt
+
+    ID  shift, and go to state 65
+
+
+State 24
+
+    8 stmt: IF LP • expr RP stmt
+    9     | IF LP • expr RP stmt ELSE stmt
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 66
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 25
+
+   13 stmt: LOOP stmt •
+
+    $default  reduce using rule 13 (stmt)
+
+
+State 26
+
+    7 stmt: PRINT LP • expr_list_opt RP SEMI
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    $default  reduce using rule 19 (expr_list_opt)
+
+    expr_list_opt  go to state 67
+    expr_list      go to state 68
+    expr           go to state 69
+    expr_or        go to state 43
+    expr_and       go to state 44
+    expr_cmp       go to state 45
+    expr_add       go to state 46
+    expr_mul       go to state 47
+    expr_un        go to state 48
+    expr_postfix   go to state 49
+    primary        go to state 50
+
+
+State 27
+
+    6 stmt: READ LP • lvalue_list RP SEMI
+
+    ID  shift, and go to state 70
+
+    lvalue_list  go to state 71
+    lvalue       go to state 72
+
+
+State 28
+
+  106 primary: ARRAY • LP expr COMMA expr RP
+
+    LP  shift, and go to state 73
+
+
+State 29
+
+  100 primary: FALSE •
+
+    $default  reduce using rule 100 (primary)
+
+
+State 30
+
+  109 primary: FUNCTION • LP param_list_opt RP COLON type block
+
+    LP  shift, and go to state 74
+
+
+State 31
+
+   88 expr_un: NOT • expr_un
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_un       go to state 75
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 32
+
+   99 primary: TRUE •
+
+    $default  reduce using rule 99 (primary)
+
+
+State 33
+
+   89 expr_un: MINUS • expr_un
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_un       go to state 76
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 34
+
+   15 stmt: RETURN SEMI •
+
+    $default  reduce using rule 15 (stmt)
+
+
+State 35
+
+  101 primary: LP • RP
+  102        | LP • expr RP
+  103        | LP • expr_list RP
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    RP               shift, and go to state 77
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_list     go to state 78
+    expr          go to state 79
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 36
+
+  107 primary: LB • record_list RB
+
+    ID  shift, and go to state 80
+
+    record_list  go to state 81
+
+
+State 37
+
+  108 primary: LSB • expr_list RSB
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_list     go to state 82
+    expr          go to state 69
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 38
+
+   95 primary: ID •
+  104        | ID • LP RP
+  105        | ID • LP expr_list RP
+
+    LP  shift, and go to state 83
+
+    $default  reduce using rule 95 (primary)
+
+
+State 39
+
+   98 primary: STRING_LITERAL •
+
+    $default  reduce using rule 98 (primary)
+
+
+State 40
+
+   96 primary: INTEGER_LITERAL •
+
+    $default  reduce using rule 96 (primary)
+
+
+State 41
+
+   97 primary: FLOAT_LITERAL •
+
+    $default  reduce using rule 97 (primary)
+
+
+State 42
+
+   16 stmt: RETURN expr • SEMI
+
+    SEMI  shift, and go to state 84
+
+
+State 43
+
+   69 expr: expr_or •
+   70 expr_or: expr_or • OR expr_and
+
+    OR  shift, and go to state 85
+
+    $default  reduce using rule 69 (expr)
+
+
+State 44
+
+   71 expr_or: expr_and •
+   72 expr_and: expr_and • AND expr_cmp
+
+    AND  shift, and go to state 86
+
+    $default  reduce using rule 71 (expr_or)
+
+
+State 45
+
+   73 expr_and: expr_cmp •
+
+    $default  reduce using rule 73 (expr_and)
+
+
+State 46
+
+   74 expr_cmp: expr_add • LT expr_add
+   75         | expr_add • LEQ expr_add
+   76         | expr_add • GT expr_add
+   77         | expr_add • GEQ expr_add
+   78         | expr_add • EQ expr_add
+   79         | expr_add • NEQ expr_add
+   80         | expr_add •
+   81 expr_add: expr_add • PLUS expr_mul
+   82         | expr_add • MINUS expr_mul
+
+    PLUS   shift, and go to state 87
+    MINUS  shift, and go to state 88
+    LT     shift, and go to state 89
+    LEQ    shift, and go to state 90
+    GT     shift, and go to state 91
+    GEQ    shift, and go to state 92
+    EQ     shift, and go to state 93
+    NEQ    shift, and go to state 94
+
+    $default  reduce using rule 80 (expr_cmp)
+
+
+State 47
+
+   83 expr_add: expr_mul •
+   84 expr_mul: expr_mul • TIMES expr_un
+   85         | expr_mul • DIV expr_un
+   86         | expr_mul • MOD expr_un
+
+    DIV    shift, and go to state 95
+    MOD    shift, and go to state 96
+    TIMES  shift, and go to state 97
+
+    $default  reduce using rule 83 (expr_add)
+
+
+State 48
+
+   87 expr_mul: expr_un •
+
+    $default  reduce using rule 87 (expr_mul)
+
+
+State 49
+
+   90 expr_un: expr_postfix •
+   92 expr_postfix: expr_postfix • DOT ID
+   93             | expr_postfix • SHARP INTEGER_LITERAL
+   94             | expr_postfix • LSB expr RSB
+
+    SHARP  shift, and go to state 98
+    DOT    shift, and go to state 99
+    LSB    shift, and go to state 100
+
+    $default  reduce using rule 90 (expr_un)
+
+
+State 50
+
+   91 expr_postfix: primary •
+
+    $default  reduce using rule 91 (expr_postfix)
+
+
+State 51
+
+   33 def: TYPE ID • EQUAL type SEMI
+
+    EQUAL  shift, and go to state 101
+
+
+State 52
+
+   30 def: VAR ID • COLON type EQUAL expr SEMI
+   31    | VAR ID • COLON type SEMI
+   32    | VAR ID • EQUAL expr SEMI
+
+    EQUAL  shift, and go to state 102
+    COLON  shift, and go to state 103
+
+
+State 53
+
+   12 stmt: WHILE LP • expr RP stmt
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 104
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 54
+
+   21 stmts: stmts • stmt_or_def
+   24 stmts_opt: stmts •
+
+    DEF     shift, and go to state 1
+    EXIT    shift, and go to state 2
+    FOR     shift, and go to state 3
+    IF      shift, and go to state 4
+    LOOP    shift, and go to state 5
+    PRINT   shift, and go to state 6
+    READ    shift, and go to state 7
+    RETURN  shift, and go to state 8
+    TYPE    shift, and go to state 9
+    VAR     shift, and go to state 10
+    WHILE   shift, and go to state 11
+    LB      shift, and go to state 12
+    ID      shift, and go to state 13
+
+    $default  reduce using rule 24 (stmts_opt)
+
+    stmt         go to state 15
+    stmt_or_def  go to state 58
+    block        go to state 18
+    def          go to state 19
+    lvalue       go to state 20
+
+
+State 55
+
+   27 block: LB stmts_opt • RB
+
+    RB  shift, and go to state 105
+
+
+State 56
+
+    3 stmt: ID LP • RP SEMI
+    4     | ID LP • expr_list RP SEMI
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    RP               shift, and go to state 106
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_list     go to state 107
+    expr          go to state 69
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 57
+
+    0 $accept: program $end •
+
+    $default  accept
+
+
+State 58
+
+   21 stmts: stmts stmt_or_def •
+
+    $default  reduce using rule 21 (stmts)
+
+
+State 59
+
+    5 stmt: block SEMI •
+
+    $default  reduce using rule 5 (stmt)
+
+
+State 60
+
+    2 stmt: lvalue EQUAL • expr SEMI
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 108
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 61
+
+   41 lvalue: lvalue SHARP • INTEGER_LITERAL
+
+    INTEGER_LITERAL  shift, and go to state 109
+
+
+State 62
+
+   40 lvalue: lvalue DOT • ID
+
+    ID  shift, and go to state 110
+
+
+State 63
+
+   39 lvalue: lvalue LSB • expr RSB
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 111
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 64
+
+   34 def: DEF ID LP • RP block optional_semi
+   35    | DEF ID LP • param_list_opt RP block optional_semi
+   36    | DEF ID LP • param_list_opt RP COLON type block optional_semi
+   37    | DEF ID LP • param_list_opt RP ARROW type block optional_semi
+
+    RP  shift, and go to state 112
+    ID  shift, and go to state 113
+
+    RP  [reduce using rule 44 (param_list_opt)]
+
+    param_list_opt        go to state 114
+    param_list            go to state 115
+    non_empty_param_list  go to state 116
+
+    shift/reduce conflict on token RP:
+       44 param_list_opt: ε •
+       34 def: DEF ID LP • RP block optional_semi
+      Example: DEF ID LP • RP block
+      Shift derivation
+        def
+        ↳ 34: DEF ID LP • RP block optional_semi
+                                   ↳ 34: ε
+      Reduce derivation
+        def
+        ↳ 35: DEF ID LP param_list_opt RP block optional_semi
+                        ↳ 44: ε •               ↳ 35: ε
+
+
+
+State 65
+
+   10 stmt: FOR LP ID • EQUAL expr TO expr RP stmt
+   11     | FOR LP ID • EQUAL expr TO expr BY expr RP stmt
+
+    EQUAL  shift, and go to state 117
+
+
+State 66
+
+    8 stmt: IF LP expr • RP stmt
+    9     | IF LP expr • RP stmt ELSE stmt
+
+    RP  shift, and go to state 118
+
+
+State 67
+
+    7 stmt: PRINT LP expr_list_opt • RP SEMI
+
+    RP  shift, and go to state 119
+
+
+State 68
+
+   20 expr_list_opt: expr_list •
+   43 expr_list: expr_list • COMMA expr
+
+    COMMA  shift, and go to state 120
+
+    $default  reduce using rule 20 (expr_list_opt)
+
+
+State 69
+
+   42 expr_list: expr •
+
+    $default  reduce using rule 42 (expr_list)
+
+
+State 70
+
+   38 lvalue: ID •
+
+    $default  reduce using rule 38 (lvalue)
+
+
+State 71
+
+    6 stmt: READ LP lvalue_list • RP SEMI
+   18 lvalue_list: lvalue_list • COMMA lvalue
+
+    COMMA  shift, and go to state 121
+    RP     shift, and go to state 122
+
+
+State 72
+
+   17 lvalue_list: lvalue •
+   39 lvalue: lvalue • LSB expr RSB
+   40       | lvalue • DOT ID
+   41       | lvalue • SHARP INTEGER_LITERAL
+
+    SHARP  shift, and go to state 61
+    DOT    shift, and go to state 62
+    LSB    shift, and go to state 63
+
+    $default  reduce using rule 17 (lvalue_list)
+
+
+State 73
+
+  106 primary: ARRAY LP • expr COMMA expr RP
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 123
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 74
+
+  109 primary: FUNCTION LP • param_list_opt RP COLON type block
+
+    ID  shift, and go to state 113
+
+    $default  reduce using rule 44 (param_list_opt)
+
+    param_list_opt        go to state 124
+    param_list            go to state 115
+    non_empty_param_list  go to state 116
+
+
+State 75
+
+   88 expr_un: NOT expr_un •
+
+    $default  reduce using rule 88 (expr_un)
+
+
+State 76
+
+   89 expr_un: MINUS expr_un •
+
+    $default  reduce using rule 89 (expr_un)
+
+
+State 77
+
+  101 primary: LP RP •
+
+    $default  reduce using rule 101 (primary)
+
+
+State 78
+
+   43 expr_list: expr_list • COMMA expr
+  103 primary: LP expr_list • RP
+
+    COMMA  shift, and go to state 120
+    RP     shift, and go to state 125
+
+
+State 79
+
+   42 expr_list: expr •
+  102 primary: LP expr • RP
+
+    RP  shift, and go to state 126
+
+    RP        [reduce using rule 42 (expr_list)]
+    $default  reduce using rule 42 (expr_list)
+
+    shift/reduce conflict on token RP:
+       42 expr_list: expr •
+      102 primary: LP expr • RP
+      Example: LP expr • RP
+      Shift derivation
+        primary
+        ↳ 102: LP expr • RP
+      Reduce derivation
+        primary
+        ↳ 103: LP expr_list    RP
+                  ↳ 42: expr •
+
+
+
+State 80
+
+   49 record_list: ID • EQUAL expr
+
+    EQUAL  shift, and go to state 127
+
+
+State 81
+
+   50 record_list: record_list • COMMA ID EQUAL expr
+  107 primary: LB record_list • RB
+
+    COMMA  shift, and go to state 128
+    RB     shift, and go to state 129
+
+
+State 82
+
+   43 expr_list: expr_list • COMMA expr
+  108 primary: LSB expr_list • RSB
+
+    COMMA  shift, and go to state 120
+    RSB    shift, and go to state 130
+
+
+State 83
+
+  104 primary: ID LP • RP
+  105        | ID LP • expr_list RP
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    RP               shift, and go to state 131
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_list     go to state 132
+    expr          go to state 69
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 84
+
+   16 stmt: RETURN expr SEMI •
+
+    $default  reduce using rule 16 (stmt)
+
+
+State 85
+
+   70 expr_or: expr_or OR • expr_and
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_and      go to state 133
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 86
+
+   72 expr_and: expr_and AND • expr_cmp
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_cmp      go to state 134
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 87
+
+   81 expr_add: expr_add PLUS • expr_mul
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_mul      go to state 135
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 88
+
+   82 expr_add: expr_add MINUS • expr_mul
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_mul      go to state 136
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 89
+
+   74 expr_cmp: expr_add LT • expr_add
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_add      go to state 137
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 90
+
+   75 expr_cmp: expr_add LEQ • expr_add
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_add      go to state 138
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 91
+
+   76 expr_cmp: expr_add GT • expr_add
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_add      go to state 139
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 92
+
+   77 expr_cmp: expr_add GEQ • expr_add
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_add      go to state 140
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 93
+
+   78 expr_cmp: expr_add EQ • expr_add
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_add      go to state 141
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 94
+
+   79 expr_cmp: expr_add NEQ • expr_add
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_add      go to state 142
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 95
+
+   85 expr_mul: expr_mul DIV • expr_un
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_un       go to state 143
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 96
+
+   86 expr_mul: expr_mul MOD • expr_un
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_un       go to state 144
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 97
+
+   84 expr_mul: expr_mul TIMES • expr_un
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr_un       go to state 145
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 98
+
+   93 expr_postfix: expr_postfix SHARP • INTEGER_LITERAL
+
+    INTEGER_LITERAL  shift, and go to state 146
+
+
+State 99
+
+   92 expr_postfix: expr_postfix DOT • ID
+
+    ID  shift, and go to state 147
+
+
+State 100
+
+   94 expr_postfix: expr_postfix LSB • expr RSB
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 148
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 101
+
+   33 def: TYPE ID EQUAL • type SEMI
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 158
+
+
+State 102
+
+   32 def: VAR ID EQUAL • expr SEMI
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 159
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 103
+
+   30 def: VAR ID COLON • type EQUAL expr SEMI
+   31    | VAR ID COLON • type SEMI
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 160
+
+
+State 104
+
+   12 stmt: WHILE LP expr • RP stmt
+
+    RP  shift, and go to state 161
+
+
+State 105
+
+   27 block: LB stmts_opt RB •
+
+    $default  reduce using rule 27 (block)
+
+
+State 106
+
+    3 stmt: ID LP RP • SEMI
+
+    SEMI  shift, and go to state 162
+
+
+State 107
+
+    4 stmt: ID LP expr_list • RP SEMI
+   43 expr_list: expr_list • COMMA expr
+
+    COMMA  shift, and go to state 120
+    RP     shift, and go to state 163
+
+
+State 108
+
+    2 stmt: lvalue EQUAL expr • SEMI
+
+    SEMI  shift, and go to state 164
+
+
+State 109
+
+   41 lvalue: lvalue SHARP INTEGER_LITERAL •
+
+    $default  reduce using rule 41 (lvalue)
+
+
+State 110
+
+   40 lvalue: lvalue DOT ID •
+
+    $default  reduce using rule 40 (lvalue)
+
+
+State 111
+
+   39 lvalue: lvalue LSB expr • RSB
+
+    RSB  shift, and go to state 165
+
+
+State 112
+
+   34 def: DEF ID LP RP • block optional_semi
+
+    LB  shift, and go to state 12
+
+    block  go to state 166
+
+
+State 113
+
+   47 non_empty_param_list: ID • COLON type
+
+    COLON  shift, and go to state 167
+
+
+State 114
+
+   35 def: DEF ID LP param_list_opt • RP block optional_semi
+   36    | DEF ID LP param_list_opt • RP COLON type block optional_semi
+   37    | DEF ID LP param_list_opt • RP ARROW type block optional_semi
+
+    RP  shift, and go to state 168
+
+
+State 115
+
+   45 param_list_opt: param_list •
+
+    $default  reduce using rule 45 (param_list_opt)
+
+
+State 116
+
+   46 param_list: non_empty_param_list •
+   48 non_empty_param_list: non_empty_param_list • COMMA ID COLON type
+
+    COMMA  shift, and go to state 169
+
+    $default  reduce using rule 46 (param_list)
+
+
+State 117
+
+   10 stmt: FOR LP ID EQUAL • expr TO expr RP stmt
+   11     | FOR LP ID EQUAL • expr TO expr BY expr RP stmt
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 170
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 118
+
+    8 stmt: IF LP expr RP • stmt
+    9     | IF LP expr RP • stmt ELSE stmt
+
+    EXIT    shift, and go to state 2
+    FOR     shift, and go to state 3
+    IF      shift, and go to state 4
+    LOOP    shift, and go to state 5
+    PRINT   shift, and go to state 6
+    READ    shift, and go to state 7
+    RETURN  shift, and go to state 8
+    WHILE   shift, and go to state 11
+    LB      shift, and go to state 12
+    ID      shift, and go to state 13
+
+    stmt    go to state 171
+    block   go to state 18
+    lvalue  go to state 20
+
+
+State 119
+
+    7 stmt: PRINT LP expr_list_opt RP • SEMI
+
+    SEMI  shift, and go to state 172
+
+
+State 120
+
+   43 expr_list: expr_list COMMA • expr
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 173
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 121
+
+   18 lvalue_list: lvalue_list COMMA • lvalue
+
+    ID  shift, and go to state 70
+
+    lvalue  go to state 174
+
+
+State 122
+
+    6 stmt: READ LP lvalue_list RP • SEMI
+
+    SEMI  shift, and go to state 175
+
+
+State 123
+
+  106 primary: ARRAY LP expr • COMMA expr RP
+
+    COMMA  shift, and go to state 176
+
+
+State 124
+
+  109 primary: FUNCTION LP param_list_opt • RP COLON type block
+
+    RP  shift, and go to state 177
+
+
+State 125
+
+  103 primary: LP expr_list RP •
+
+    $default  reduce using rule 103 (primary)
+
+
+State 126
+
+  102 primary: LP expr RP •
+
+    $default  reduce using rule 102 (primary)
+
+
+State 127
+
+   49 record_list: ID EQUAL • expr
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 178
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 128
+
+   50 record_list: record_list COMMA • ID EQUAL expr
+
+    ID  shift, and go to state 179
+
+
+State 129
+
+  107 primary: LB record_list RB •
+
+    $default  reduce using rule 107 (primary)
+
+
+State 130
+
+  108 primary: LSB expr_list RSB •
+
+    $default  reduce using rule 108 (primary)
+
+
+State 131
+
+  104 primary: ID LP RP •
+
+    $default  reduce using rule 104 (primary)
+
+
+State 132
+
+   43 expr_list: expr_list • COMMA expr
+  105 primary: ID LP expr_list • RP
+
+    COMMA  shift, and go to state 120
+    RP     shift, and go to state 180
+
+
+State 133
+
+   70 expr_or: expr_or OR expr_and •
+   72 expr_and: expr_and • AND expr_cmp
+
+    AND  shift, and go to state 86
+
+    $default  reduce using rule 70 (expr_or)
+
+
+State 134
+
+   72 expr_and: expr_and AND expr_cmp •
+
+    $default  reduce using rule 72 (expr_and)
+
+
+State 135
+
+   81 expr_add: expr_add PLUS expr_mul •
+   84 expr_mul: expr_mul • TIMES expr_un
+   85         | expr_mul • DIV expr_un
+   86         | expr_mul • MOD expr_un
+
+    DIV    shift, and go to state 95
+    MOD    shift, and go to state 96
+    TIMES  shift, and go to state 97
+
+    $default  reduce using rule 81 (expr_add)
+
+
+State 136
+
+   82 expr_add: expr_add MINUS expr_mul •
+   84 expr_mul: expr_mul • TIMES expr_un
+   85         | expr_mul • DIV expr_un
+   86         | expr_mul • MOD expr_un
+
+    DIV    shift, and go to state 95
+    MOD    shift, and go to state 96
+    TIMES  shift, and go to state 97
+
+    $default  reduce using rule 82 (expr_add)
+
+
+State 137
+
+   74 expr_cmp: expr_add LT expr_add •
+   81 expr_add: expr_add • PLUS expr_mul
+   82         | expr_add • MINUS expr_mul
+
+    PLUS   shift, and go to state 87
+    MINUS  shift, and go to state 88
+
+    $default  reduce using rule 74 (expr_cmp)
+
+
+State 138
+
+   75 expr_cmp: expr_add LEQ expr_add •
+   81 expr_add: expr_add • PLUS expr_mul
+   82         | expr_add • MINUS expr_mul
+
+    PLUS   shift, and go to state 87
+    MINUS  shift, and go to state 88
+
+    $default  reduce using rule 75 (expr_cmp)
+
+
+State 139
+
+   76 expr_cmp: expr_add GT expr_add •
+   81 expr_add: expr_add • PLUS expr_mul
+   82         | expr_add • MINUS expr_mul
+
+    PLUS   shift, and go to state 87
+    MINUS  shift, and go to state 88
+
+    $default  reduce using rule 76 (expr_cmp)
+
+
+State 140
+
+   77 expr_cmp: expr_add GEQ expr_add •
+   81 expr_add: expr_add • PLUS expr_mul
+   82         | expr_add • MINUS expr_mul
+
+    PLUS   shift, and go to state 87
+    MINUS  shift, and go to state 88
+
+    $default  reduce using rule 77 (expr_cmp)
+
+
+State 141
+
+   78 expr_cmp: expr_add EQ expr_add •
+   81 expr_add: expr_add • PLUS expr_mul
+   82         | expr_add • MINUS expr_mul
+
+    PLUS   shift, and go to state 87
+    MINUS  shift, and go to state 88
+
+    $default  reduce using rule 78 (expr_cmp)
+
+
+State 142
+
+   79 expr_cmp: expr_add NEQ expr_add •
+   81 expr_add: expr_add • PLUS expr_mul
+   82         | expr_add • MINUS expr_mul
+
+    PLUS   shift, and go to state 87
+    MINUS  shift, and go to state 88
+
+    $default  reduce using rule 79 (expr_cmp)
+
+
+State 143
+
+   85 expr_mul: expr_mul DIV expr_un •
+
+    $default  reduce using rule 85 (expr_mul)
+
+
+State 144
+
+   86 expr_mul: expr_mul MOD expr_un •
+
+    $default  reduce using rule 86 (expr_mul)
+
+
+State 145
+
+   84 expr_mul: expr_mul TIMES expr_un •
+
+    $default  reduce using rule 84 (expr_mul)
+
+
+State 146
+
+   93 expr_postfix: expr_postfix SHARP INTEGER_LITERAL •
+
+    $default  reduce using rule 93 (expr_postfix)
+
+
+State 147
+
+   92 expr_postfix: expr_postfix DOT ID •
+
+    $default  reduce using rule 92 (expr_postfix)
+
+
+State 148
+
+   94 expr_postfix: expr_postfix LSB expr • RSB
+
+    RSB  shift, and go to state 181
+
+
+State 149
+
+   57 type: ARRAY • LSB type RSB
+
+    LSB  shift, and go to state 182
+
+
+State 150
+
+   54 type: BOOLEAN •
+
+    $default  reduce using rule 54 (type)
+
+
+State 151
+
+   52 type: FLOAT •
+
+    $default  reduce using rule 52 (type)
+
+
+State 152
+
+   51 type: INT •
+
+    $default  reduce using rule 51 (type)
+
+
+State 153
+
+   53 type: STRING •
+
+    $default  reduce using rule 53 (type)
+
+
+State 154
+
+   55 type: TYPE •
+
+    $default  reduce using rule 55 (type)
+
+
+State 155
+
+   59 type: LP • type_list RP
+   60     | LP • type_list RP ARROW type
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    $default  reduce using rule 65 (type_list)
+
+    type                 go to state 183
+    type_list            go to state 184
+    non_empty_type_list  go to state 185
+
+
+State 156
+
+   58 type: LB • field_list RB
+
+    ID  shift, and go to state 186
+
+    $default  reduce using rule 61 (field_list)
+
+    field_list            go to state 187
+    non_empty_field_list  go to state 188
+
+
+State 157
+
+   56 type: ID •
+
+    $default  reduce using rule 56 (type)
+
+
+State 158
+
+   33 def: TYPE ID EQUAL type • SEMI
+
+    SEMI  shift, and go to state 189
+
+
+State 159
+
+   32 def: VAR ID EQUAL expr • SEMI
+
+    SEMI  shift, and go to state 190
+
+
+State 160
+
+   30 def: VAR ID COLON type • EQUAL expr SEMI
+   31    | VAR ID COLON type • SEMI
+
+    EQUAL  shift, and go to state 191
+    SEMI   shift, and go to state 192
+
+
+State 161
+
+   12 stmt: WHILE LP expr RP • stmt
+
+    EXIT    shift, and go to state 2
+    FOR     shift, and go to state 3
+    IF      shift, and go to state 4
+    LOOP    shift, and go to state 5
+    PRINT   shift, and go to state 6
+    READ    shift, and go to state 7
+    RETURN  shift, and go to state 8
+    WHILE   shift, and go to state 11
+    LB      shift, and go to state 12
+    ID      shift, and go to state 13
+
+    stmt    go to state 193
+    block   go to state 18
+    lvalue  go to state 20
+
+
+State 162
+
+    3 stmt: ID LP RP SEMI •
+
+    $default  reduce using rule 3 (stmt)
+
+
+State 163
+
+    4 stmt: ID LP expr_list RP • SEMI
+
+    SEMI  shift, and go to state 194
+
+
+State 164
+
+    2 stmt: lvalue EQUAL expr SEMI •
+
+    $default  reduce using rule 2 (stmt)
+
+
+State 165
+
+   39 lvalue: lvalue LSB expr RSB •
+
+    $default  reduce using rule 39 (lvalue)
+
+
+State 166
+
+   34 def: DEF ID LP RP block • optional_semi
+
+    SEMI  shift, and go to state 195
+
+    $default  reduce using rule 28 (optional_semi)
+
+    optional_semi  go to state 196
+
+
+State 167
+
+   47 non_empty_param_list: ID COLON • type
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 197
+
+
+State 168
+
+   35 def: DEF ID LP param_list_opt RP • block optional_semi
+   36    | DEF ID LP param_list_opt RP • COLON type block optional_semi
+   37    | DEF ID LP param_list_opt RP • ARROW type block optional_semi
+
+    COLON  shift, and go to state 198
+    ARROW  shift, and go to state 199
+    LB     shift, and go to state 12
+
+    block  go to state 200
+
+
+State 169
+
+   48 non_empty_param_list: non_empty_param_list COMMA • ID COLON type
+
+    ID  shift, and go to state 201
+
+
+State 170
+
+   10 stmt: FOR LP ID EQUAL expr • TO expr RP stmt
+   11     | FOR LP ID EQUAL expr • TO expr BY expr RP stmt
+
+    TO  shift, and go to state 202
+
+
+State 171
+
+    8 stmt: IF LP expr RP stmt •
+    9     | IF LP expr RP stmt • ELSE stmt
+
+    ELSE  shift, and go to state 203
+
+    ELSE      [reduce using rule 8 (stmt)]
+    $default  reduce using rule 8 (stmt)
+
+    shift/reduce conflict on token ELSE:
+        8 stmt: IF LP expr RP stmt •
+        9 stmt: IF LP expr RP stmt • ELSE stmt
+      Example: IF LP expr RP IF LP expr RP stmt • ELSE stmt
+      Shift derivation
+        stmt
+        ↳ 8: IF LP expr RP stmt
+                           ↳ 9: IF LP expr RP stmt • ELSE stmt
+      Reduce derivation
+        stmt
+        ↳ 9: IF LP expr RP stmt                      ELSE stmt
+                           ↳ 8: IF LP expr RP stmt •
+
+
+
+State 172
+
+    7 stmt: PRINT LP expr_list_opt RP SEMI •
+
+    $default  reduce using rule 7 (stmt)
+
+
+State 173
+
+   43 expr_list: expr_list COMMA expr •
+
+    $default  reduce using rule 43 (expr_list)
+
+
+State 174
+
+   18 lvalue_list: lvalue_list COMMA lvalue •
+   39 lvalue: lvalue • LSB expr RSB
+   40       | lvalue • DOT ID
+   41       | lvalue • SHARP INTEGER_LITERAL
+
+    SHARP  shift, and go to state 61
+    DOT    shift, and go to state 62
+    LSB    shift, and go to state 63
+
+    $default  reduce using rule 18 (lvalue_list)
+
+
+State 175
+
+    6 stmt: READ LP lvalue_list RP SEMI •
+
+    $default  reduce using rule 6 (stmt)
+
+
+State 176
+
+  106 primary: ARRAY LP expr COMMA • expr RP
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 204
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 177
+
+  109 primary: FUNCTION LP param_list_opt RP • COLON type block
+
+    COLON  shift, and go to state 205
+
+
+State 178
+
+   49 record_list: ID EQUAL expr •
+
+    $default  reduce using rule 49 (record_list)
+
+
+State 179
+
+   50 record_list: record_list COMMA ID • EQUAL expr
+
+    EQUAL  shift, and go to state 206
+
+
+State 180
+
+  105 primary: ID LP expr_list RP •
+
+    $default  reduce using rule 105 (primary)
+
+
+State 181
+
+   94 expr_postfix: expr_postfix LSB expr RSB •
+
+    $default  reduce using rule 94 (expr_postfix)
+
+
+State 182
+
+   57 type: ARRAY LSB • type RSB
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 207
+
+
+State 183
+
+   67 non_empty_type_list: type •
+
+    $default  reduce using rule 67 (non_empty_type_list)
+
+
+State 184
+
+   59 type: LP type_list • RP
+   60     | LP type_list • RP ARROW type
+
+    RP  shift, and go to state 208
+
+
+State 185
+
+   66 type_list: non_empty_type_list •
+   68 non_empty_type_list: non_empty_type_list • COMMA type
+
+    COMMA  shift, and go to state 209
+
+    $default  reduce using rule 66 (type_list)
+
+
+State 186
+
+   63 non_empty_field_list: ID • COLON type
+
+    COLON  shift, and go to state 210
+
+
+State 187
+
+   58 type: LB field_list • RB
+
+    RB  shift, and go to state 211
+
+
+State 188
+
+   62 field_list: non_empty_field_list •
+   64 non_empty_field_list: non_empty_field_list • COMMA ID COLON type
+
+    COMMA  shift, and go to state 212
+
+    $default  reduce using rule 62 (field_list)
+
+
+State 189
+
+   33 def: TYPE ID EQUAL type SEMI •
+
+    $default  reduce using rule 33 (def)
+
+
+State 190
+
+   32 def: VAR ID EQUAL expr SEMI •
+
+    $default  reduce using rule 32 (def)
+
+
+State 191
+
+   30 def: VAR ID COLON type EQUAL • expr SEMI
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 213
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 192
+
+   31 def: VAR ID COLON type SEMI •
+
+    $default  reduce using rule 31 (def)
+
+
+State 193
+
+   12 stmt: WHILE LP expr RP stmt •
+
+    $default  reduce using rule 12 (stmt)
+
+
+State 194
+
+    4 stmt: ID LP expr_list RP SEMI •
+
+    $default  reduce using rule 4 (stmt)
+
+
+State 195
+
+   29 optional_semi: SEMI •
+
+    $default  reduce using rule 29 (optional_semi)
+
+
+State 196
+
+   34 def: DEF ID LP RP block optional_semi •
+
+    $default  reduce using rule 34 (def)
+
+
+State 197
+
+   47 non_empty_param_list: ID COLON type •
+
+    $default  reduce using rule 47 (non_empty_param_list)
+
+
+State 198
+
+   36 def: DEF ID LP param_list_opt RP COLON • type block optional_semi
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 214
+
+
+State 199
+
+   37 def: DEF ID LP param_list_opt RP ARROW • type block optional_semi
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 215
+
+
+State 200
+
+   35 def: DEF ID LP param_list_opt RP block • optional_semi
+
+    SEMI  shift, and go to state 195
+
+    $default  reduce using rule 28 (optional_semi)
+
+    optional_semi  go to state 216
+
+
+State 201
+
+   48 non_empty_param_list: non_empty_param_list COMMA ID • COLON type
+
+    COLON  shift, and go to state 217
+
+
+State 202
+
+   10 stmt: FOR LP ID EQUAL expr TO • expr RP stmt
+   11     | FOR LP ID EQUAL expr TO • expr BY expr RP stmt
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 218
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 203
+
+    9 stmt: IF LP expr RP stmt ELSE • stmt
+
+    EXIT    shift, and go to state 2
+    FOR     shift, and go to state 3
+    IF      shift, and go to state 4
+    LOOP    shift, and go to state 5
+    PRINT   shift, and go to state 6
+    READ    shift, and go to state 7
+    RETURN  shift, and go to state 8
+    WHILE   shift, and go to state 11
+    LB      shift, and go to state 12
+    ID      shift, and go to state 13
+
+    stmt    go to state 219
+    block   go to state 18
+    lvalue  go to state 20
+
+
+State 204
+
+  106 primary: ARRAY LP expr COMMA expr • RP
+
+    RP  shift, and go to state 220
+
+
+State 205
+
+  109 primary: FUNCTION LP param_list_opt RP COLON • type block
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 221
+
+
+State 206
+
+   50 record_list: record_list COMMA ID EQUAL • expr
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 222
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 207
+
+   57 type: ARRAY LSB type • RSB
+
+    RSB  shift, and go to state 223
+
+
+State 208
+
+   59 type: LP type_list RP •
+   60     | LP type_list RP • ARROW type
+
+    ARROW  shift, and go to state 224
+
+    $default  reduce using rule 59 (type)
+
+
+State 209
+
+   68 non_empty_type_list: non_empty_type_list COMMA • type
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 225
+
+
+State 210
+
+   63 non_empty_field_list: ID COLON • type
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 226
+
+
+State 211
+
+   58 type: LB field_list RB •
+
+    $default  reduce using rule 58 (type)
+
+
+State 212
+
+   64 non_empty_field_list: non_empty_field_list COMMA • ID COLON type
+
+    ID  shift, and go to state 227
+
+
+State 213
+
+   30 def: VAR ID COLON type EQUAL expr • SEMI
+
+    SEMI  shift, and go to state 228
+
+
+State 214
+
+   36 def: DEF ID LP param_list_opt RP COLON type • block optional_semi
+
+    LB  shift, and go to state 12
+
+    block  go to state 229
+
+
+State 215
+
+   37 def: DEF ID LP param_list_opt RP ARROW type • block optional_semi
+
+    LB  shift, and go to state 12
+
+    block  go to state 230
+
+
+State 216
+
+   35 def: DEF ID LP param_list_opt RP block optional_semi •
+
+    $default  reduce using rule 35 (def)
+
+
+State 217
+
+   48 non_empty_param_list: non_empty_param_list COMMA ID COLON • type
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 231
+
+
+State 218
+
+   10 stmt: FOR LP ID EQUAL expr TO expr • RP stmt
+   11     | FOR LP ID EQUAL expr TO expr • BY expr RP stmt
+
+    BY  shift, and go to state 232
+    RP  shift, and go to state 233
+
+
+State 219
+
+    9 stmt: IF LP expr RP stmt ELSE stmt •
+
+    $default  reduce using rule 9 (stmt)
+
+
+State 220
+
+  106 primary: ARRAY LP expr COMMA expr RP •
+
+    $default  reduce using rule 106 (primary)
+
+
+State 221
+
+  109 primary: FUNCTION LP param_list_opt RP COLON type • block
+
+    LB  shift, and go to state 12
+
+    block  go to state 234
+
+
+State 222
+
+   50 record_list: record_list COMMA ID EQUAL expr •
+
+    $default  reduce using rule 50 (record_list)
+
+
+State 223
+
+   57 type: ARRAY LSB type RSB •
+
+    $default  reduce using rule 57 (type)
+
+
+State 224
+
+   60 type: LP type_list RP ARROW • type
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 235
+
+
+State 225
+
+   68 non_empty_type_list: non_empty_type_list COMMA type •
+
+    $default  reduce using rule 68 (non_empty_type_list)
+
+
+State 226
+
+   63 non_empty_field_list: ID COLON type •
+
+    $default  reduce using rule 63 (non_empty_field_list)
+
+
+State 227
+
+   64 non_empty_field_list: non_empty_field_list COMMA ID • COLON type
+
+    COLON  shift, and go to state 236
+
+
+State 228
+
+   30 def: VAR ID COLON type EQUAL expr SEMI •
+
+    $default  reduce using rule 30 (def)
+
+
+State 229
+
+   36 def: DEF ID LP param_list_opt RP COLON type block • optional_semi
+
+    SEMI  shift, and go to state 195
+
+    $default  reduce using rule 28 (optional_semi)
+
+    optional_semi  go to state 237
+
+
+State 230
+
+   37 def: DEF ID LP param_list_opt RP ARROW type block • optional_semi
+
+    SEMI  shift, and go to state 195
+
+    $default  reduce using rule 28 (optional_semi)
+
+    optional_semi  go to state 238
+
+
+State 231
+
+   48 non_empty_param_list: non_empty_param_list COMMA ID COLON type •
+
+    $default  reduce using rule 48 (non_empty_param_list)
+
+
+State 232
+
+   11 stmt: FOR LP ID EQUAL expr TO expr BY • expr RP stmt
+
+    ARRAY            shift, and go to state 28
+    FALSE            shift, and go to state 29
+    FUNCTION         shift, and go to state 30
+    NOT              shift, and go to state 31
+    TRUE             shift, and go to state 32
+    MINUS            shift, and go to state 33
+    LP               shift, and go to state 35
+    LB               shift, and go to state 36
+    LSB              shift, and go to state 37
+    ID               shift, and go to state 38
+    STRING_LITERAL   shift, and go to state 39
+    INTEGER_LITERAL  shift, and go to state 40
+    FLOAT_LITERAL    shift, and go to state 41
+
+    expr          go to state 239
+    expr_or       go to state 43
+    expr_and      go to state 44
+    expr_cmp      go to state 45
+    expr_add      go to state 46
+    expr_mul      go to state 47
+    expr_un       go to state 48
+    expr_postfix  go to state 49
+    primary       go to state 50
+
+
+State 233
+
+   10 stmt: FOR LP ID EQUAL expr TO expr RP • stmt
+
+    EXIT    shift, and go to state 2
+    FOR     shift, and go to state 3
+    IF      shift, and go to state 4
+    LOOP    shift, and go to state 5
+    PRINT   shift, and go to state 6
+    READ    shift, and go to state 7
+    RETURN  shift, and go to state 8
+    WHILE   shift, and go to state 11
+    LB      shift, and go to state 12
+    ID      shift, and go to state 13
+
+    stmt    go to state 240
+    block   go to state 18
+    lvalue  go to state 20
+
+
+State 234
+
+  109 primary: FUNCTION LP param_list_opt RP COLON type block •
+
+    $default  reduce using rule 109 (primary)
+
+
+State 235
+
+   60 type: LP type_list RP ARROW type •
+
+    $default  reduce using rule 60 (type)
+
+
+State 236
+
+   64 non_empty_field_list: non_empty_field_list COMMA ID COLON • type
+
+    ARRAY    shift, and go to state 149
+    BOOLEAN  shift, and go to state 150
+    FLOAT    shift, and go to state 151
+    INT      shift, and go to state 152
+    STRING   shift, and go to state 153
+    TYPE     shift, and go to state 154
+    LP       shift, and go to state 155
+    LB       shift, and go to state 156
+    ID       shift, and go to state 157
+
+    type  go to state 241
+
+
+State 237
+
+   36 def: DEF ID LP param_list_opt RP COLON type block optional_semi •
+
+    $default  reduce using rule 36 (def)
+
+
+State 238
+
+   37 def: DEF ID LP param_list_opt RP ARROW type block optional_semi •
+
+    $default  reduce using rule 37 (def)
+
+
+State 239
+
+   11 stmt: FOR LP ID EQUAL expr TO expr BY expr • RP stmt
+
+    RP  shift, and go to state 242
+
+
+State 240
+
+   10 stmt: FOR LP ID EQUAL expr TO expr RP stmt •
+
+    $default  reduce using rule 10 (stmt)
+
+
+State 241
+
+   64 non_empty_field_list: non_empty_field_list COMMA ID COLON type •
+
+    $default  reduce using rule 64 (non_empty_field_list)
+
+
+State 242
+
+   11 stmt: FOR LP ID EQUAL expr TO expr BY expr RP • stmt
+
+    EXIT    shift, and go to state 2
+    FOR     shift, and go to state 3
+    IF      shift, and go to state 4
+    LOOP    shift, and go to state 5
+    PRINT   shift, and go to state 6
+    READ    shift, and go to state 7
+    RETURN  shift, and go to state 8
+    WHILE   shift, and go to state 11
+    LB      shift, and go to state 12
+    ID      shift, and go to state 13
+
+    stmt    go to state 243
+    block   go to state 18
+    lvalue  go to state 20
+
+
+State 243
+
+   11 stmt: FOR LP ID EQUAL expr TO expr BY expr RP stmt •
+
+    $default  reduce using rule 11 (stmt)
